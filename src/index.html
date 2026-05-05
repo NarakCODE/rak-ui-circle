@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>RakUiCircle</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    (() => {
+      const storageKey = 'theme-preference';
+      const root = document.documentElement;
+      const storedPreference = localStorage.getItem(storageKey);
+      const preference =
+        storedPreference === 'light' || storedPreference === 'dark' || storedPreference === 'system'
+          ? storedPreference
+          : 'system';
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const resolvedTheme = preference === 'system' ? (prefersDark ? 'dark' : 'light') : preference;
+
+      root.classList.toggle('dark', resolvedTheme === 'dark');
+      root.style.colorScheme = resolvedTheme;
+      root.dataset.themePreference = preference;
+    })();
+  </script>
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
